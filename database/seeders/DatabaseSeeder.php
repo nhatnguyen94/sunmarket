@@ -15,11 +15,16 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
+        // Tạo user demo — credentials đọc từ .env để không hardcode trong source code
         User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+            'name'     => env('DEMO_USER_NAME', 'Demo User'),
+            'email'    => env('DEMO_USER_EMAIL', 'demo@sunmarket.vn'),
+            'password' => \Illuminate\Support\Facades\Hash::make(env('DEMO_USER_PASSWORD', 'password')),
+        ]);
+
+        $this->call([
+            CategorySeeder::class,
+            ProductSeeder::class,
         ]);
     }
 }
